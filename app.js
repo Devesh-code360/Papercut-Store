@@ -25,13 +25,14 @@ const paymentElements = document.querySelectorAll('.qr, .upi, #pay, #receipt-for
 paymentElements.forEach(element => { element.hidden = true; });
 buyerForm.addEventListener('submit', event => {
   event.preventDefault();
+  if (!window.PAPERCUT_RECEIPT_ENDPOINT) {
+    document.querySelector('#message').textContent = 'Payment is temporarily unavailable while receipt review is being connected. Please do not pay yet.';
+    return;
+  }
   buyerForm.hidden = true;
   paymentElements.forEach(element => { element.hidden = false; });
+  document.querySelector('#message').textContent = 'Pay ₹1 using your UPI app, or scan the QR and enter ₹1. Check the payee name before paying.';
 });
-if (!window.PAPERCUT_RECEIPT_ENDPOINT) {
-  document.querySelector('#message').textContent = 'Checkout is being prepared. Please do not pay until receipt submission is available.';
-  buyerForm.hidden = true;
-}
 let previewUrl;
 receiptImage.addEventListener('change', () => {
   if (previewUrl) URL.revokeObjectURL(previewUrl);

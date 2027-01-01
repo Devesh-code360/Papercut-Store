@@ -50,9 +50,7 @@
     <div class="dialog-head"><span class="section-label">CHECKOUT</span><button id="close" aria-label="Close checkout">×</button></div>
     <h2>PaperCut</h2>
     <div class="summary"><span>Digital skill package</span><strong>₹1</strong></div>
-    <p id="message">Pay ₹1 using your UPI app, or scan the QR and enter ₹1. Check the payee name before paying.</p>
-    <img class="qr" src="payment-qr.png" alt="UPI payment QR for Sachin Gupta">
-    <p class="upi">UPI ID <strong>srgupta2005@okaxis</strong></p>
+    <p id="message">Enter your details to continue to the ₹1 payment.</p>
     <form id="buyer-form">
       <h3>Your details</h3>
       <label>Name <input name="name" type="text" autocomplete="name" maxlength="100" required></label>
@@ -60,6 +58,8 @@
       <p class="fine">Your email is used to identify your purchase and provide access.</p>
       <button class="buy" type="submit">Continue to payment</button>
     </form>
+    <img class="qr" src="payment-qr.png" alt="UPI payment QR for Sachin Gupta" hidden>
+    <p class="upi" hidden>UPI ID <strong>srgupta2005@okaxis</strong></p>
     <a id="pay" class="buy" hidden>Open UPI app ↗</a>
     <p class="fine">After paying, submit your receipt for review. Access is granted after the payment is checked.</p>
     <form id="receipt-form" enctype="multipart/form-data">
