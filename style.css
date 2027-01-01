@@ -45,4 +45,8 @@ dialog::backdrop{background:#17171399}
 #close{border:0;background:none;font-size:30px;cursor:pointer;color:var(--ink)}
 .summary{border-block:1px solid var(--line);padding:16px 0}.summary strong{font-size:25px}
 .public-link{display:block;margin-top:18px;font-weight:700}
+.qr{display:block;width:min(220px,100%);height:auto;margin:14px auto;background:white;border-radius:6px}
+.upi{text-align:center;font-size:14px;overflow-wrap:anywhere}
+.upi strong{display:block;margin-top:4px}
+#pay{width:100%;justify-content:center}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:42px 0}.art{min-height:0;max-height:540px}.poster{font-size:clamp(58px,14vw,110px)}.features{grid-template-columns:1fr}.nav{height:66px}.navlink{font-size:12px}}
