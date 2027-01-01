@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f2e9">
   <title>PaperCut — Editing Skill</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header class="nav">
@@ -48,7 +48,7 @@
   <footer>PaperCut / Digital storefront</footer>
   <dialog id="checkout">
     <div class="dialog-head"><span class="section-label">CHECKOUT</span><button id="close" aria-label="Close checkout">×</button></div>
-    <h2>PaperCut</h2>
+    <h2>PaperCut checkout</h2>
     <div class="summary"><span>Digital skill package</span><strong>₹1</strong></div>
     <p id="message">Enter your details to continue to the ₹1 payment.</p>
     <form id="buyer-form">
@@ -61,8 +61,8 @@
     <img class="qr" src="payment-qr.png" alt="UPI payment QR for Sachin Gupta" hidden>
     <p class="upi" hidden>UPI ID <strong>srgupta2005@okaxis</strong></p>
     <a id="pay" class="buy" hidden>Open UPI app ↗</a>
-    <p class="fine">After paying, submit your receipt for review. Access is granted after the payment is checked.</p>
-    <form id="receipt-form" enctype="multipart/form-data">
+    <p class="fine checkout-note">After paying, submit your receipt for review. Access is granted after the payment is checked.</p>
+    <form id="receipt-form" enctype="multipart/form-data" hidden>
       <h3>Submit payment receipt</h3>
       <label>Transaction reference <input name="reference" type="text" required maxlength="100"></label>
       <label>Payment screenshot <input id="receipt-image" name="screenshot" type="file" accept="image/png,image/jpeg,image/webp" required></label>
@@ -71,7 +71,7 @@
       <p id="receipt-status" role="status" aria-live="polite"></p>
     </form>
   </dialog>
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="config.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
