@@ -102,6 +102,9 @@ dialog#checkout::backdrop{background:rgba(24,23,20,.58);backdrop-filter:blur(3px
 #checkout #receipt-status{font:14px/1.5 Arial,sans-serif;color:#625e54}
 #checkout #back-to-details{border:0;background:none;color:#a51e2b;font:700 14px Arial,sans-serif;cursor:pointer;padding:8px 0}
 #checkout [hidden]{display:none!important}
+.usage-note{margin-top:24px;padding:22px;border:1px solid var(--line);border-radius:10px;background:#fffaf0}
+.usage-note h3{margin:10px 0 6px}
+.usage-note p{max-width:800px;margin:0;color:var(--muted);line-height:1.55}
 @media(max-width:480px){
   dialog#checkout{padding:20px;border-radius:16px}
   #checkout h2{font-size:30px}
