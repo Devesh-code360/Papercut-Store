@@ -15,3 +15,63 @@ const params = new URLSearchParams({
   tn: 'PaperCut'
 });
 document.querySelector('#pay').href = 'upi://pay?' + params.toString();
+
+const receiptForm = document.querySelector('#receipt-form');
+const receiptImage = document.querySelector('#receipt-image');
+const receiptPreview = document.querySelector('#receipt-preview');
+const receiptStatus = document.querySelector('#receipt-status');
+const buyerForm = document.querySelector('#buyer-form');
+const paymentElements = document.querySelectorAll('.qr, .upi, #pay, #receipt-form');
+paymentElements.forEach(element => { element.hidden = true; });
+buyerForm.addEventListener('submit', event => {
+  event.preventDefault();
+  buyerForm.hidden = true;
+  paymentElements.forEach(element => { element.hidden = false; });
+});
+if (!window.PAPERCUT_RECEIPT_ENDPOINT) {
+  document.querySelector('#message').textContent = 'Checkout is being prepared. Please do not pay until receipt submission is available.';
+  buyerForm.hidden = true;
+}
+let previewUrl;
+receiptImage.addEventListener('change', () => {
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  const file = receiptImage.files[0];
+  receiptPreview.hidden = !file;
+  if (file) {
+    previewUrl = URL.createObjectURL(file);
+    receiptPreview.src = previewUrl;
+  } else {
+    receiptPreview.removeAttribute('src');
+  }
+});
+receiptForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!window.PAPERCUT_RECEIPT_ENDPOINT) {
+    receiptStatus.textContent = 'Receipt submission is not available yet. Please contact the store before paying.';
+    return;
+  }
+  const button = receiptForm.querySelector('button[type="submit"]');
+  button.disabled = true;
+  receiptStatus.textContent = 'Sending your receipt…';
+  try {
+    const submission = new FormData(receiptForm);
+    const buyer = new FormData(buyerForm);
+    submission.append('name', buyer.get('name'));
+    submission.append('email', buyer.get('email'));
+    const response = await fetch(window.PAPERCUT_RECEIPT_ENDPOINT, {
+      method: 'POST',
+      body: submission
+    });
+    if (!response.ok) throw new Error('Submission failed');
+    receiptStatus.textContent = 'Receipt submitted for review. Access will be provided after payment is confirmed.';
+    receiptForm.reset();
+    buyerForm.reset();
+    buyerForm.hidden = false;
+    paymentElements.forEach(element => { element.hidden = true; });
+    receiptImage.dispatchEvent(new Event('change'));
+  } catch {
+    receiptStatus.textContent = 'Your receipt could not be sent. Please try again.';
+  } finally {
+    button.disabled = false;
+  }
+});

@@ -53,8 +53,23 @@
     <p id="message">Pay ₹1 using your UPI app, or scan the QR and enter ₹1. Check the payee name before paying.</p>
     <img class="qr" src="payment-qr.png" alt="UPI payment QR for Sachin Gupta">
     <p class="upi">UPI ID <strong>srgupta2005@okaxis</strong></p>
-    <a id="pay" class="buy">Open UPI app ↗</a>
-    <p class="fine">Payments are verified manually. Keep your transaction reference.</p>
+    <form id="buyer-form">
+      <h3>Your details</h3>
+      <label>Name <input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+      <label>Email address <input name="email" type="email" autocomplete="email" required></label>
+      <p class="fine">Your email is used to identify your purchase and provide access.</p>
+      <button class="buy" type="submit">Continue to payment</button>
+    </form>
+    <a id="pay" class="buy" hidden>Open UPI app ↗</a>
+    <p class="fine">After paying, submit your receipt for review. Access is granted after the payment is checked.</p>
+    <form id="receipt-form" enctype="multipart/form-data">
+      <h3>Submit payment receipt</h3>
+      <label>Transaction reference <input name="reference" type="text" required maxlength="100"></label>
+      <label>Payment screenshot <input id="receipt-image" name="screenshot" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+      <img id="receipt-preview" alt="Your selected receipt" hidden>
+      <button class="buy" type="submit">Submit for review</button>
+      <p id="receipt-status" role="status" aria-live="polite"></p>
+    </form>
   </dialog>
   <script src="config.js"></script>
   <script src="app.js"></script>
